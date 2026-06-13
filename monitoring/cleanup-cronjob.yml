@@ -1,0 +1,21 @@
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: vote-cleanup
+  namespace: voting-app
+spec:
+  schedule: "*/10 * * * *"
+  successfulJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: cleanup
+            image: busybox:1.36
+            command: ["/bin/sh", "-c"]
+            args:
+            - echo "$(date) - Cleaning up old vote data..."
+          restartPolicy: OnFailure
+
